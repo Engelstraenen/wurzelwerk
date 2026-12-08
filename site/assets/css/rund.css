@@ -383,3 +383,22 @@ a { color: inherit; }
 .stage.filmon .veil { display: none; }
 .menu .mh { margin: 18px 0 2px; font: 600 12px/1 I, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--or); }
 .menu .mh:first-child { margin-top: 0; }
+
+/* Handy + quer: Mindestschrift 14 px (Masterfile V2.96, mobil_check 07.12.2026) */
+@media (max-width: 900px), (max-height: 500px) {
+  .demo { font-size: 14px; }
+  .logo small { font-size: 14px; letter-spacing: .1em; }
+  .menu a small, .menu .mh { font-size: 14px; letter-spacing: .1em; }
+  .sunarc .se { font-size: 14px; letter-spacing: .04em; padding: 0 3px; }
+  .rbtn { font-size: 14px; letter-spacing: .08em; }
+  .kick, .sideTxt { font-size: 14px; letter-spacing: .12em; }
+  .swipe, .steps-calc, .sc-res small { font-size: 14px; }
+  .steps-calc input { height: 44px !important; margin: 0; }
+  .fw small { font-size: 14px; }
+  .bars em { font-size: 14px; } .bars s { font-size: 14px; }
+  .src { font-size: 14px !important; }
+  /* Schichtaufbau hochkant: Schichten liegen übereinander wie im Boden, Beschriftung passt */
+  .stack { flex-direction: column; height: 150px; }
+  .stack i { width: 100% !important; flex: var(--f, 1) 1 0; }
+  .stack em { font-size: 14px; top: 50%; bottom: auto; transform: translateY(-50%); }
+}

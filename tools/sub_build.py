@@ -348,10 +348,10 @@ def page(p):
 <meta name="description" content="%(lead)s">
 <meta name="theme-color" content="#1d1915">
 <link rel="preload" href="../assets/fonts/serif.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/sub.css">
+<link rel="stylesheet" href="../assets/css/sub.css?v=20261208">
 </head>
 <body>
-<div class="demo">Demo-Webseite · erfundener Betrieb · Formulare senden nichts</div>
+<div class="demo">Demo-Webseite<span class="long"> · erfundener Betrieb · Formulare senden nichts</span></div>
 <header class="top">
   <a class="logo" href="../index.html#s1">WURZELWERK<small>Garten &amp; Landschaft</small></a>
   <a class="back" href="../index.html#%(back)s">← <span>Zurück zum Rundgang</span></a>
@@ -406,10 +406,10 @@ def page(p):
 <nav class="more" aria-label="Weitere Leistungen">%s</nav></section>
 </main>
 <footer>WURZELWERK ist ein erfundener Betrieb. Demo-Webseite, Formulare senden nichts. Alle Angaben sind übliche Richtwerte.</footer>
-<script src="../assets/js/imgs.js"></script>
-<script src="../assets/js/vids.js"></script>
-<script src="../assets/js/sub.js"></script>
-<script src="../assets/js/story.js"></script>
+<script src="../assets/js/imgs.js?v=20261208"></script>
+<script src="../assets/js/vids.js?v=20261208"></script>
+<script src="../assets/js/sub.js?v=20261208"></script>
+<script src="../assets/js/story.js?v=20261208"></script>
 </body>
 </html>
 ''' % (fq, p["back"], others))

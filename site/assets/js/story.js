@@ -18,9 +18,10 @@
     if (vid && V.indexOf(vid) >= 0) {
       v.preload = 'auto'; v.muted = true; v.playsInline = true;
       v.addEventListener('loadeddata', function () { m.classList.add('vok'); tick(); });
-      var u = '../assets/vid/sub/' + vid + (port ? '-p' : '') + '.mp4?v=' + (window.WW_VER || 1);
-      /* 4K all-intra als Blob laden: Spulen springt sonst beim Nachladen einzelner Bereiche (Masterfile V2.88) */
-      fetch(u).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) { v.src = URL.createObjectURL(b); }).catch(function () { v.src = u; });
+      var u = '../assets/vid/sub/' + vid + (port ? '-m' : '-d') + '.mp4?v=' + (window.WW_VER || 1);
+      /* all-intra als Blob laden (Spulen springt sonst beim Nachladen, Masterfile V2.88), aber erst kurz vor der Station
+         und immer nur ein Film gleichzeitig (Masterfile V2.108) */
+      m._load = function (done) { fetch(u).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) { v.src = URL.createObjectURL(b); done(); }).catch(function () { v.src = u; done(); }); };
     } else v.remove();
   });
 
@@ -41,10 +42,16 @@
     });
   }
 
+  var queue = [], busy = false, loaded = document.readyState === 'complete';
+  addEventListener('load', function () { loaded = true; lastT = -1; tick(); });
+  function pump() { if (busy || !queue.length) return; busy = true; queue.shift()._load(function () { busy = false; pump(); }); }
+  function want(i) { [i, i + 1].forEach(function (j) { var m = M[j]; if (m && m._load && !m._req) { m._req = 1; queue.push(m); } }); pump(); }
+
   var last = -1, lastT = -1;
   function tick() {
     var r = S.getBoundingClientRect(), span = S.offsetHeight - innerHeight;
     var p = cl(-r.top / Math.max(1, span), 0, .9999), f = p * n, i = Math.floor(f), t = f - i;
+    if (loaded && r.top < innerHeight * .9) want(i);  /* erst nach dem Seitenaufbau und sobald gescrollt wird: Film der aktuellen, dann der nächsten Station */
     if (Math.abs(t - lastT) < .0005 && i === last) return; lastT = t;
     var TZ = .78, k = t > TZ && i < n - 1 ? ez((t - TZ) / (1 - TZ)) : 0;  /* letztes Fünftel = Übergang in die nächste Station */
     M.forEach(function (m, j) {

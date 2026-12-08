@@ -5,6 +5,11 @@
   function $$(s, r) { return [].slice.call((r || document).querySelectorAll(s)); }
   function src(k) { return '../assets/img/rund/' + k + (mob ? '-m' : '') + '.webp'; }
 
+  // Kopfzeile bekommt nach dem Hero einen dunklen Grund, damit Text nicht durch Logo und Zurück-Pfeil scheint
+  (function () { var t = $('.top'), h = $('.hero'); if (!t) return;
+    function upd() { t.classList.toggle('solid', scrollY > (h ? h.offsetHeight : innerHeight) - t.offsetHeight - 60); }
+    addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd(); })();
+
   // Bilder: vorhandenes Foto, sonst Ersatz (data-alt), sonst Element ausblenden (nie Platzhalter)
   $$('img[data-k]').forEach(function (im) {
     var k = im.dataset.k, a = im.dataset.alt, use = H.indexOf(k) >= 0 ? k : (a && H.indexOf(a) >= 0 ? a : null);

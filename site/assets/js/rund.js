@@ -203,6 +203,7 @@
         var span = sec.classList.contains('story') ? .4 : .3, aa = bs.map(function (b, k) { return eout(seg(p, k * span / nb - .03, k * span / nb + .05)); });
         bs.forEach(function (b, k) {
           var a2 = M && k < nb - 1 ? aa[k] * (1 - seg(aa[k + 1], 0, .35)) : aa[k];
+          if (M && k > 0) a2 = Math.min(a2, seg(aa[k], .35, 1));  /* Handy: erst ausblenden, dann einblenden – nie zwei Texte übereinander */
           show(b, a2, 0, 26);
           $$('.cnt', b).forEach(function (c) { var to = +c.dataset.to, d = +(c.dataset.d || 0); c.textContent = (to * aa[k]).toLocaleString('de-DE', { minimumFractionDigits: d, maximumFractionDigits: d }); });
           $$('[data-w]', b).forEach(function (e, n) { e.style.width = (+e.dataset.w * eout(seg(aa[k], n * .2, n * .2 + .6))) + '%'; });
@@ -262,7 +263,7 @@
      ohne Stopps an den Stationen. Ankerpunkte: Station n beginnt bei Filmzeit T[n], Seitenende = Filmende.
      Masterfile V2.85/V2.87: Desktop 4K, all-intra (kein Blockflimmern beim Spulen), deshalb je Station eine Datei
      f1…f8 (< 100 MB); die Dateien schließen bildgenau aneinander an, gezeigt wird immer genau eine. */
-  var T = [0, 4.5, 9.6, 13.6, 16.6, 20.6, 24.4, 28.0, 30.04], VER = 3;
+  var T = [0, 4.5, 9.6, 13.6, 16.6, 20.6, 24.4, 28.0, 30.04], VER = 4;
   var segs = [], filmOn = false, port = false;
   for (var q = 0; q < 8; q++) {
     var fv = document.createElement('video'); fv.className = 'clip film'; fv.muted = true; fv.playsInline = true;
@@ -271,7 +272,7 @@
   }
   function loadSeg(j) {  /* ganze Datei als Blob in den Speicher: Spulen ohne Nachladen aus dem Netz */
     var g = segs[j]; if (!g) return;
-    var src = 'assets/vid/rund/f' + (j + 1) + (port ? '-p' : '') + '.mp4?v=' + VER;
+    var src = 'assets/vid/rund/f' + (j + 1) + (port ? '-m' : '-d') + '.mp4?v=' + VER;
     if (g.src === src) return; g.src = src; g.ok = false;
     g.v.onseeked = function () { filmTick(); };
     g.v.onloadeddata = function () { g.ok = true; if (j < curSeg) g.v.currentTime = Math.max(0, g.v.duration - .034); if (!filmOn) { filmOn = true; stage.classList.add('filmon'); } filmTick(); };
